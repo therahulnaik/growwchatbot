@@ -5,6 +5,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     HF_HOME=/root/.cache/huggingface \
+    HF_HUB_DISABLE_TELEMETRY=1 \
+    OMP_NUM_THREADS=1 \
+    TOKENIZERS_PARALLELISM=false \
     PORT=8080
 
 WORKDIR /app
@@ -37,7 +40,7 @@ COPY data/ ./data/
 COPY README.md ./README.md
 
 # Route runtime logs to temporary storage instead of the image filesystem.
-RUN mkdir -p /tmp/groww-logs && ln -s /tmp/groww-logs /app/data/logs
+RUN mkdir -p /tmp/groww-logs && ln -sfn /tmp/groww-logs /app/data/logs
 
 EXPOSE 8080
 

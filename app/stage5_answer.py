@@ -245,6 +245,51 @@ def refusal(question: str, guard: dict[str, Any], retrieval: dict[str, Any] | No
 
 
 def answer_question(question: str, top_k: int | None = None, persist_log: bool = True) -> dict[str, Any]:
+    """Public entry point. Never let an unexpected runtime error become a bare 500."""
+    question = (question or "").strip()
+    if not question:
+        raise ValueError("Question is empty")
+    try:
+        return _answer_question(question, top_k=top_k, persist_log=persist_log)
+    except Exception as exc:  # noqa: BLE001 - keep the API usable on runtime errors
+        log.exception("Unexpected answer failure")
+        try:
+            guard = {"decision": "refuse", "category": "unavailable", "matched": str(exc)}
+            payload = refusal(question, guard, None)
+            payload["answer"]["text"] = (
+                "I could not complete the answer right now. Please try again."
+            )
+            payload["generation"]["error"] = str(exc)
+            return finalize(payload, persist_log=False)
+        except Exception:  # noqa: BLE001 - final safety net
+            log.exception("Could not build the fallback response")
+            return {
+                "question": question,
+                "guardrail": {"decision": "refuse", "category": "unavailable", "matched": None},
+                "answer": {
+                    "text": "I could not complete the answer right now. Please try again.",
+                    "mode": "guardrail",
+                    "sentences": 1,
+                    "citations": [
+                        {
+                            "url": str(config.get("guardrails.educational_link")),
+                            "title": "Groww - HDFC Mutual Fund schemes",
+                            "primary": True,
+                            "type": "educational",
+                        }
+                    ],
+                    "primary_source": {
+                        "url": str(config.get("guardrails.educational_link")),
+                        "title": "Groww - HDFC Mutual Fund schemes",
+                    },
+                    "last_updated": corpus_date(),
+                },
+                "retrieval": None,
+                "generation": {"prompt": None, "raw_response": None, "model": None, "error": None},
+            }
+
+
+def _answer_question(question: str, top_k: int | None = None, persist_log: bool = True) -> dict[str, Any]:
     question = (question or "").strip()
     if not question:
         raise ValueError("Question is empty")
@@ -377,14 +422,19 @@ def answer_question(question: str, top_k: int | None = None, persist_log: bool =
 def finalize(payload: dict[str, Any], persist_log: bool) -> dict[str, Any]:
     payload["mode"] = payload["answer"]["mode"]
     if persist_log:
-        log_dir = config.ensure_dir("logs", "generation")
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
-        log_id = f"{stamp}_{uuid.uuid4().hex[:6]}"
-        payload["log_id"] = log_id
-        safe = json.loads(json.dumps(payload, ensure_ascii=False, default=str))
-        (log_dir / f"{log_id}.json").write_text(
-            json.dumps(safe, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        # Logging is diagnostic only. A read-only or full disk must never turn
+        # a valid answer into an HTTP 500 on a hosted container.
+        try:
+            log_dir = config.ensure_dir("logs", "generation")
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
+            log_id = f"{stamp}_{uuid.uuid4().hex[:6]}"
+            payload["log_id"] = log_id
+            safe = json.loads(json.dumps(payload, ensure_ascii=False, default=str))
+            (log_dir / f"{log_id}.json").write_text(
+                json.dumps(safe, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+        except Exception:  # noqa: BLE001
+            log.exception("Could not persist the generation log")
     return payload
 
 

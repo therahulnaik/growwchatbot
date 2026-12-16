@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hmac
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,7 @@ from app.stage5_answer import answer_question
 
 ROOT = config.ROOT
 STATIC = ROOT / "static"
+log = logging.getLogger(__name__)
 
 app = FastAPI(title=str(config.get("app.name")), version=str(config.get("app.version")))
 
@@ -32,7 +34,7 @@ async def require_proxy_secret(request: Request, call_next):
     if config.is_placeholder(secret) or request.url.path in PUBLIC_PROXY_PATHS:
         return await call_next(request)
     provided = request.headers.get(PROXY_SECRET_HEADER, "")
-    if not hmac.compare_digest(provided, secret or ""):
+    if not hmac.compare_digest(provided.encode("utf-8"), (secret or "").encode("utf-8")):
         return JSONResponse(status_code=401, content={"detail": "Missing or invalid proxy secret"})
     return await call_next(request)
 
@@ -81,6 +83,9 @@ def ask(request: AskRequest) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:  # noqa: BLE001 - never expose a bare 500 to the UI
+        log.exception("Unexpected /api/ask failure")
+        raise HTTPException(status_code=503, detail=f"Assistant temporarily unavailable: {exc}") from exc
 
 
 @app.get("/api/overview")

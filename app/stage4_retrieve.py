@@ -203,13 +203,18 @@ def search(question: str, top_k: int | None = None, persist_log: bool = True) ->
     }
 
     if persist_log:
-        log_dir = config.ensure_dir("logs", "retrieval")
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
-        log_id = f"{stamp}_{uuid.uuid4().hex[:6]}"
-        (log_dir / f"{log_id}.json").write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
-        payload["log_id"] = log_id
+        # Retrieval logs are diagnostic only; never fail a question because the
+        # container filesystem cannot be written.
+        try:
+            log_dir = config.ensure_dir("logs", "retrieval")
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
+            log_id = f"{stamp}_{uuid.uuid4().hex[:6]}"
+            (log_dir / f"{log_id}.json").write_text(
+                json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            payload["log_id"] = log_id
+        except Exception:  # noqa: BLE001
+            log.exception("Could not persist the retrieval log")
 
     return payload
 
