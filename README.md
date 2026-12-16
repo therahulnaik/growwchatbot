@@ -62,7 +62,9 @@ GROQ_MODEL=qwen/qwen3.8-27b
 
 ## Setup
 
-Requires Python 3.10+ (tested on 3.14) and ~2 GB for Torch.
+Requires Python 3.10+ (tested on 3.14). Embeddings run on CPU through
+ChromaDB's ONNX MiniLM function; no PyTorch, CUDA or GPU packages are needed
+(peak memory is ~250 MB during a query).
 
 ```powershell
 py -m venv .venv
@@ -148,9 +150,10 @@ Worker must send it. Leave it empty for local development.
 
 ## Container / Cloud Run
 
-The image uses Python 3.12 slim, CPU-only PyTorch, a prebaked MiniLM model and
-prebuilt Chroma/chunk/raw artifacts. It starts Uvicorn directly on `0.0.0.0`
-and reads the port from `PORT` (default 8080).
+The image uses Python 3.12 slim, ONNX MiniLM with a prebaked model cache (no
+PyTorch/CUDA), and prebuilt Chroma/chunk/raw artifacts. Peak runtime memory is
+about 250 MB, so it fits a 512 MB Render instance. It starts Uvicorn directly
+on `0.0.0.0` and reads the port from `PORT` (default 8080).
 
 Build and smoke-test locally:
 

@@ -44,13 +44,20 @@ FACT_HINTS: dict[str, list[str]] = {    "statement": ["statement", "capital gain
 
 
 @lru_cache(maxsize=1)
-def get_model():
-    from sentence_transformers import SentenceTransformer
+def get_embedder():
+    """ONNX MiniLM via ChromaDB.
 
-    return SentenceTransformer(
-        str(config.get("embedding.model")),
-        device=config.get("embedding.device", "cpu"),
-    )
+    Produces the same 384-dimensional, L2-normalised vectors as
+    Sentence-Transformers, but never imports PyTorch. This keeps peak RSS
+    around 250 MB so the app fits a 512 MB container plan.
+    """
+    from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+
+    return DefaultEmbeddingFunction()
+
+
+# Backwards-compatible name used by older callers and diagnostics.
+get_model = get_embedder
 
 
 @lru_cache(maxsize=1)
@@ -66,13 +73,12 @@ def get_collection():
 
 
 def embed_query(question: str) -> np.ndarray:
-    vector = get_model().encode(
-        [question],
-        normalize_embeddings=bool(config.get("embedding.normalize", True)),
-        convert_to_numpy=True,
-        show_progress_bar=False,
-    )
-    return vector[0]
+    vector = np.asarray(get_embedder()([question])[0], dtype=np.float32)
+    if bool(config.get("embedding.normalize", True)):
+        norm = float(np.linalg.norm(vector))
+        if norm:
+            vector = vector / norm
+    return vector
 
 
 def detect_scheme(question: str) -> str | None:

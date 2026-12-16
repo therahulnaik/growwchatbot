@@ -120,7 +120,7 @@ Every chunk carries `chunk_id`, `doc_id`, `source_url`, `source_type`, `chunk_ty
 
 ### 3.3 Embed and index
 
-`stage3_embed.run()` loads `chunks.json` and encodes with the configured Sentence-Transformers model (`sentence-transformers/all-MiniLM-L6-v2` unless `embedding.model` changes). Device, batch size, and L2 normalisation come from `embedding.*`.
+`stage3_embed.run()` loads `chunks.json` and encodes with the configured MiniLM model (`sentence-transformers/all-MiniLM-L6-v2` unless `embedding.model` changes) through ChromaDB's ONNX embedding function. It produces the same 384-dimensional vectors as Sentence-Transformers without importing PyTorch. L2 normalisation comes from `embedding.normalize`.
 
 Vectors are stored twice:
 

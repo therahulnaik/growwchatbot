@@ -1,7 +1,7 @@
 """Stage 3 - Data embedding.
 
-Encodes every chunk with the configured Sentence-Transformers model and
-persists the vectors in ChromaDB. Besides the vector store we export an
+Encodes every chunk with the configured MiniLM model via ChromaDB's ONNX
+embedding function and persists the vectors in ChromaDB. Besides the vector store we export an
 explicit, human-readable artefact (``data/embeddings/``) so the embedding
 stage can be inspected in the demo UI.
 """
@@ -67,18 +67,15 @@ def run() -> dict[str, Any]:
     persist_dir.mkdir(parents=True, exist_ok=True)
 
     log.info("Loading embedding model %s", model_name)
-    from sentence_transformers import SentenceTransformer
+    from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 
-    model = SentenceTransformer(model_name, device=config.get("embedding.device", "cpu"))
+    embedder = DefaultEmbeddingFunction()
     texts = [chunk["text"] for chunk in chunks]
     log.info("Encoding %d chunks", len(texts))
-    vectors = model.encode(
-        texts,
-        batch_size=int(config.get("embedding.batch_size", 32)),
-        normalize_embeddings=bool(config.get("embedding.normalize", True)),
-        show_progress_bar=False,
-        convert_to_numpy=True,
-    )
+    vectors = np.asarray(embedder(texts), dtype=np.float32)
+    if bool(config.get("embedding.normalize", True)):
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+        vectors = vectors / np.where(norms == 0, 1.0, norms)
     dimension = int(vectors.shape[1])
 
     import chromadb

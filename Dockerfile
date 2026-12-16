@@ -4,8 +4,6 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    HF_HOME=/root/.cache/huggingface \
-    HF_HUB_DISABLE_TELEMETRY=1 \
     OMP_NUM_THREADS=1 \
     TOKENIZERS_PARALLELISM=false \
     PORT=8080
@@ -16,22 +14,15 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
-# Install CPU-only PyTorch first so sentence-transformers cannot pull CUDA wheels.
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
-
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Prebake the MiniLM model. No ingestion, chunking or embedding runs at start.
+# Prebake ChromaDB's ONNX MiniLM model cache. This gives the same 384-dim
+# vectors as Sentence-Transformers without PyTorch or CUDA, keeping runtime
+# memory well under a 512 MB container plan. No ingestion/chunking/embedding
+# runs at start.
 COPY config.yaml ./
-RUN python - <<'PY'
-import yaml
-from sentence_transformers import SentenceTransformer
-
-with open("config.yaml", encoding="utf-8") as handle:
-    model_name = yaml.safe_load(handle)["embedding"]["model"]
-SentenceTransformer(model_name, device="cpu")
-PY
+RUN python -c "from chromadb.utils.embedding_functions import DefaultEmbeddingFunction; DefaultEmbeddingFunction()"
 
 COPY app/ ./app/
 COPY static/ ./static/

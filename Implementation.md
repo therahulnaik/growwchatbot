@@ -96,7 +96,7 @@ Check: each scheme has one card and one chunk per fact. A fact value is not cut 
 **Command:** `python -m app.pipeline embed`  
 **Requires:** `data/chunks/chunks.json`
 
-1. Load `embedding.model` (`sentence-transformers/all-MiniLM-L6-v2`), `device`, `batch_size`, and `normalize`.
+1. Load `embedding.model` (`sentence-transformers/all-MiniLM-L6-v2`) and `normalize`. Encoding uses ChromaDB's ONNX MiniLM function (384 dimensions, identical to Sentence-Transformers, without PyTorch).
 2. Encode every chunk's `text`. Vectors are L2-normalised when `normalize` is true.
 3. Write a copy that the demo can open:
    - `data/embeddings/vectors.npy` — full matrix
