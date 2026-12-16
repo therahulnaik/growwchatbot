@@ -308,6 +308,7 @@ def _answer_question(question: str, top_k: int | None = None, persist_log: bool 
         fallback_guard = {"decision": "refuse", "category": "unavailable", "matched": str(exc)}
         payload = refusal(question, fallback_guard, retrieval)
         payload["answer"]["text"] = "The knowledge base is not built yet, so I cannot answer factual questions right now."
+        payload["generation"]["error"] = str(exc)
         return finalize(payload, persist_log)
 
     if guard["decision"] == "refuse":

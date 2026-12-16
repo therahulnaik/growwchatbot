@@ -67,15 +67,11 @@ def run() -> dict[str, Any]:
     persist_dir.mkdir(parents=True, exist_ok=True)
 
     log.info("Loading embedding model %s", model_name)
-    from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+    from app.embedding import encode
 
-    embedder = DefaultEmbeddingFunction()
     texts = [chunk["text"] for chunk in chunks]
     log.info("Encoding %d chunks", len(texts))
-    vectors = np.asarray(embedder(texts), dtype=np.float32)
-    if bool(config.get("embedding.normalize", True)):
-        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
-        vectors = vectors / np.where(norms == 0, 1.0, norms)
+    vectors = encode(texts, normalize=bool(config.get("embedding.normalize", True)))
     dimension = int(vectors.shape[1])
 
     import chromadb
