@@ -1,5 +1,9 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.15.0+cpu
+# CPU-only PyTorch via direct wheel URLs. This avoids uv/PyPI index conflicts
+# while keeping the hosted (Linux/Python 3.12) and local Windows/Python 3.14 builds CPU-only.
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; python_version == "3.12" and sys_platform == "linux"
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl ; python_version == "3.13" and sys_platform == "linux"
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl ; python_version >= "3.14" and sys_platform == "linux"
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp314-cp314-win_amd64.whl ; python_version == "3.14" and sys_platform == "win32"
 
 requests>=2.32
 beautifulsoup4>=4.12
