@@ -1,0 +1,36 @@
+# Virtual environments, bytecode and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local env files
+.env*
+
+# VCS, IDE and OS metadata
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Project docs not needed at runtime
+Doc/
+Architecture.md
+Implementation.md
+PRD.md
+docs/*
+!docs/SOURCES.csv
+
+# Runtime data that is regenerated or not used by the app
+data/logs/
+data/raw/html/
+data/embeddings/vectors.npy
+data/embeddings/chunk_ids.json
+
+# Local artifacts
+*.log

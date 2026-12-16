@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Groww MF Facts Assistant</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">G</span> Groww MF Facts Assistant</div>
+    <div class="pill">Facts-only. No investment advice.</div>
+  </header>
+
+  <nav class="tabs">
+    <button data-view="chat" class="active">Ask</button>
+    <button data-view="pipeline">Pipeline</button>
+    <button data-view="sources">Sources</button>
+  </nav>
+
+  <main>
+    <section id="view-chat" class="view">
+      <div class="chat-grid">
+        <div class="card">
+          <p class="welcome">Ask a factual question about HDFC Large Cap, Flexi Cap, ELSS Tax Saver or Mid Cap schemes.</p>
+          <div class="examples" id="examples"></div>
+          <form class="ask" id="ask-form">
+            <input id="question" autocomplete="off" placeholder="e.g. What is the ELSS lock-in period?" maxlength="500" />
+            <button class="primary" id="ask-button" type="submit">Ask</button>
+          </form>
+          <p class="small">Answers come only from the public pages loaded in this demo and always include one source link. Do not enter PAN, Aadhaar, account numbers, OTPs, emails or phone numbers.</p>
+          <div id="answer"></div>
+        </div>
+
+        <div class="card">
+          <div class="trace-head">
+            <h3>Pipeline trace</h3>
+            <span class="badge blue" id="mode-badge">RAG</span>
+          </div>
+          <p class="muted" id="trace-empty">Ask a question to inspect each stage: guardrail, loaded sources, chunks, query embedding, retrieval scores, prompt and model output.</p>
+          <div id="trace-body" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-pipeline" class="view hidden">
+      <div class="counts" id="counts"></div>
+      <div class="stage-grid">
+        <div class="card stage-card">
+          <div class="stage-top"><h3><span class="stage-num">1</span> Data loading</h3><span class="badge green">public pages</span></div>
+          <p class="muted">Each page is fetched once and stored as a normalised JSON snapshot plus raw HTML.</p>
+          <div class="doc-list" id="doc-table"></div>
+          <pre id="raw-preview" class="hidden"></pre>
+        </div>
+
+        <div class="card stage-card">
+          <div class="stage-top"><h3><span class="stage-num">2</span> Chunking</h3><span class="badge green" id="chunk-badge">type-aware</span></div>
+          <p class="muted">Scheme facts become atomic chunks; narrative sections and FAQ pages use sentence-aware windows.</p>
+          <dl class="kv" id="chunk-summary"></dl>
+        </div>
+
+        <div class="card stage-card">
+          <div class="stage-top"><h3><span class="stage-num">3</span> Embedding</h3><span class="badge green" id="embed-badge">MiniLM</span></div>
+          <dl class="kv" id="embed-summary"></dl>
+          <div id="embed-samples"></div>
+        </div>
+
+        <div class="card stage-card">
+          <div class="stage-top"><h3><span class="stage-num">4</span> Retrieval</h3><span class="badge green">ChromaDB</span></div>
+          <dl class="kv" id="retrieval-summary"></dl>
+          <p class="small">A light lexical + scheme/fact re-rank runs on top of cosine similarity so exact fact chunks win.</p>
+          <div id="log-table"></div>
+        </div>
+
+        <div class="card stage-card">
+          <div class="stage-top"><h3><span class="stage-num">5</span> Generation</h3><span class="badge green" id="llm-badge">Groq</span></div>
+          <dl class="kv" id="llm-summary"></dl>
+          <p class="small">Guardrails run before the LLM; answers are limited to three sentences and get a citation plus a last-updated date.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="stage-top">
+          <h3>Chunk explorer</h3>
+          <span class="muted" id="chunk-count"></span>
+        </div>
+        <div class="toolbar">
+          <select id="chunk-doc"></select>
+          <span class="muted">Showing up to 60 chunks from the selected document.</span>
+        </div>
+        <div id="chunk-table"></div>
+      </div>
+    </section>
+
+    <section id="view-sources" class="view hidden">
+      <div class="card">
+        <h3>Source list</h3>
+        <p class="muted">Public pages used for this demo. The first 12 are ingested into the vector store; the rest are cited official references.</p>
+        <div id="source-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Facts-only. No investment advice. Answers are limited to the HDFC schemes covered by this demo.
+    Content is fetched from public Groww pages and refreshed when the pipeline is rebuilt.
+  </footer>
+
+  <script src="static/app.js"></script>
+</body>
+</html>

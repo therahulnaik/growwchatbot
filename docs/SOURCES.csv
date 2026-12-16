@@ -1,0 +1,21 @@
+id,publisher,source_type,title,url,used_for,ingested,access_note
+1,Groww,AMC page,HDFC Mutual Fund - AMC overview,https://groww.in/mutual-funds/amc/hdfc-mutual-funds,AMC facts and scheme scope,yes,HTTP 200
+2,Groww,scheme page,HDFC Large Cap Fund Direct Growth,https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth,Expense ratio / exit load / SIP / lock-in / riskometer / benchmark,yes,HTTP 200
+3,Groww,scheme page,HDFC Flexi Cap Direct Plan Growth,https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth,Expense ratio / exit load / SIP / lock-in / riskometer / benchmark,yes,HTTP 200
+4,Groww,scheme page,HDFC ELSS Tax Saver Fund Direct Plan Growth,https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth,ELSS lock-in / expense ratio / exit load / minimum SIP,yes,HTTP 200
+5,Groww,scheme page,HDFC Mid Cap Fund Direct Growth,https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth,Expense ratio / exit load / SIP / lock-in / riskometer / benchmark,yes,HTTP 200
+6,Groww Help,help article,What is a mutual funds ELSS report?,https://groww.in/help/mutual-funds/order/how-to-download-tax-statement--for-elss--77,ELSS tax statement download steps,yes,HTTP 200
+7,Groww Help,help article,How do I generate my CAS from CAMS?,https://groww.in/help/mutual-funds/mf-track-and-switch/how-to-generate-my-consolidated-account-statement--cas--from-the-cams-website--60,Consolidated account statement steps,yes,HTTP 200
+8,Groww Help,help article,Where can I get the Profit/Loss statement for tax?,https://groww.in/help/my-account/ma-others/where-can-i-get-the-profit-loss-statement-for-tax,Profit/loss statement steps,yes,HTTP 200
+9,Groww Blog,article,How To Get Capital Gains Statement For Mutual Fund Investments?,https://groww.in/blog/how-to-get-capital-gains-statement-for-mutual-fund-investments,Capital gains statement download steps,yes,HTTP 200
+10,SEBI,investor education,SEBI Investor Education,https://investor.sebi.gov.in/,Investor education and risk context,yes,HTTP 200
+11,SEBI,investor education,SEBI Riskometer explained,https://investor.sebi.gov.in/riskometer.html,Riskometer levels,yes,HTTP 200
+12,AMFI,industry body,AMFI - Association of Mutual Funds in India,https://www.amfiindia.com/,Mutual fund industry context,yes,HTTP 200
+13,HDFC Mutual Fund,official service page,Request Statement,https://www.hdfcfund.com/services/additional-info/request-statement,Capital gains / account statement request options,no,HTTP 403 to automated fetch; cited as official reference
+14,HDFC Mutual Fund,official factsheet,Fund Factsheets,https://www.hdfcfund.com/mutual-funds/factsheets,Official performance and portfolio factsheet,no,HTTP 403 to automated fetch; cited as official reference
+15,HDFC Mutual Fund,official service page,Online Services for Investors,https://www.hdfcfund.com/information/online-services-investors,Statement and service links,no,HTTP 403 to automated fetch; cited as official reference
+16,HDFC Mutual Fund,official disclosure,Statutory Disclosures,https://www.hdfcfund.com/statutory-disclosure,SID / KIM / riskometer disclosures,no,HTTP 403 to automated fetch; cited as official reference
+17,HDFC Mutual Fund,official article,Mutual Fund Capital Gain Statement,https://www.hdfcfund.com/learn/blog/how-get-capital-gain-statement-mutual-fund-schemes-india,Capital gain statement explanation,no,HTTP 403 to automated fetch; cited as official reference
+18,SEBI,regulator,Securities and Exchange Board of India,https://www.sebi.gov.in/,Regulator home,no,Referenced only
+19,CAMS,registrar,Investor statement services,https://www.camsonline.com/Investors/Statements,Statement / CAS portal referenced in help article,no,Referenced only
+20,Groww Help,help centre,Mutual Funds help centre,https://groww.in/help/mutual-funds,Entry point for help articles,no,Referenced only

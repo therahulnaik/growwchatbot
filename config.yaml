@@ -1,0 +1,182 @@
+# ---------------------------------------------------------------------------
+# Groww MF Facts Assistant - central configuration
+# Every stage of the RAG pipeline reads from this file. Nothing is hard-coded
+# in the pipeline modules. Environment variables (see .env) override the
+# values marked with `env:`.
+# ---------------------------------------------------------------------------
+app:
+  name: "Groww MF Facts Assistant"
+  version: "0.1.0"
+  disclaimer: "Facts-only. No investment advice."
+  host: "127.0.0.1"
+  port: 8000
+  data_dir: "data"
+
+ingest:
+  # Public pages only. Type drives the extraction + chunking strategy.
+  sources:
+    - id: "amc-hdfc"
+      type: "amc_page"
+      url: "https://groww.in/mutual-funds/amc/hdfc-mutual-funds"
+    - id: "scheme-large-cap"
+      type: "scheme_page"
+      url: "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"
+    - id: "scheme-flexi-cap"
+      type: "scheme_page"
+      url: "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"
+    - id: "scheme-elss"
+      type: "scheme_page"
+      url: "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"
+    - id: "scheme-mid-cap"
+      type: "scheme_page"
+      url: "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"
+    # Public help pages used for procedural questions (statement downloads).
+    - id: "help-elss-statement"
+      type: "help_faq"
+      url: "https://groww.in/help/mutual-funds/order/how-to-download-tax-statement--for-elss--77"
+      category: "statement"
+    - id: "help-cas-cams"
+      type: "help_faq"
+      url: "https://groww.in/help/mutual-funds/mf-track-and-switch/how-to-generate-my-consolidated-account-statement--cas--from-the-cams-website--60"
+      category: "statement"
+    - id: "help-profit-loss"
+      type: "help_faq"
+      url: "https://groww.in/help/my-account/ma-others/where-can-i-get-the-profit-loss-statement-for-tax"
+      category: "statement"
+    - id: "blog-capital-gains"
+      type: "blog_article"
+      url: "https://groww.in/blog/how-to-get-capital-gains-statement-for-mutual-fund-investments"
+      title: "How To Get Capital Gains Statement For Mutual Fund Investments?"
+    # Regulator / industry body pages, used for educational context.
+    - id: "sebi-investor-education"
+      type: "generic"
+      url: "https://investor.sebi.gov.in/"
+      title: "SEBI Investor Education"
+      publisher: "SEBI"
+    - id: "sebi-riskometer"
+      type: "generic"
+      url: "https://investor.sebi.gov.in/riskometer.html"
+      title: "SEBI Riskometer explained"
+      publisher: "SEBI"
+    - id: "amfi-home"
+      type: "generic"
+      url: "https://www.amfiindia.com/"
+      title: "AMFI - Association of Mutual Funds in India"
+      publisher: "AMFI"
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  timeout_seconds: 30
+  retries: 2
+  delay_seconds: 1.5
+  save_raw_html: true
+
+chunking:
+  # Type-aware strategy (see app/stage2_chunk.py):
+  #   scheme_fact   -> one atomic chunk per fact field (never split)
+  #   scheme_card   -> one self-contained chunk with all headline facts
+  #   page_section  -> heading-aware sliding window with overlap
+  #   amc_page      -> one overview chunk + one chunk per fund category
+  section_max_chars: 700
+  section_overlap_chars: 120
+  section_min_chars: 40
+  include_neighbour_context: true
+
+embedding:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  batch_size: 32
+  device: "cpu"
+  normalize: true
+
+vector_db:
+  provider: "chromadb"
+  persist_dir: "data/chroma"
+  collection: "groww_mf_facts"
+  distance: "cosine"
+
+retrieval:
+  top_k: 5
+  score_threshold: 0.30
+  # Retrieved chunks are re-ranked so that exact scheme + fact matches win.
+  scheme_boost: 0.12
+
+llm:
+  provider: "groq"
+  api_key_env: "GROQ_API_KEY"
+  model_env: "GROQ_MODEL"
+  model: "qwen/qwen3.8-27b"
+  temperature: 0.1
+  max_tokens: 400
+  timeout_seconds: 30
+  # Deterministic extractive answer is used when the API key is missing,
+  # or when the call fails. Keeps the demo usable offline.
+  fallback_to_extractive: true
+
+guardrails:
+  max_answer_sentences: 3
+  refuse_advisory: true
+  refuse_pii: true
+  pii_patterns:
+    pan: "\\b[A-Z]{5}[0-9]{4}[A-Z]\\b"
+    aadhaar: "\\b[0-9]{4}[\\s-]?[0-9]{4}[\\s-]?[0-9]{4}\\b"
+    phone: "\\b(?:\\+91[- ]?)?[6-9][0-9]{9}\\b"
+    email: "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+  advisory_keywords:
+    - "should i buy"
+    - "should i sell"
+    - "should i invest"
+    - "should i hold"
+    - "should i switch"
+    - "which fund"
+    - "best fund"
+    - "fund is best"
+    - "best scheme"
+    - "best mutual fund"
+    - "recommend"
+    - "suggestion"
+    - "advise"
+    - "advice"
+    - "my portfolio"
+    - "multibagger"
+    - "guaranteed"
+    - "sure shot"
+    - "will it go up"
+    - "compare returns"
+    - "better fund"
+  # Any mention of a fund house outside the covered HDFC corpus is refused as
+  # out of scope instead of being answered from a loosely similar chunk.
+  other_amc_keywords:
+    - "sbi"
+    - "icici"
+    - "axis"
+    - "kotak"
+    - "nippon"
+    - "aditya birla"
+    - "uti"
+    - "tata"
+    - "franklin"
+    - "dsp"
+    - "mirae"
+    - "quant"
+    - "parag parikh"
+    - "motilal oswal"
+    - "idfc"
+    - "canara"
+    - "hsbc"
+    - "bandhan"
+    - "invesco"
+    - "navi"
+    - "edelweiss"
+    - "sundaram"
+    - "baroda"
+    - "lic"
+    - "pgim"
+    - "union"
+    - "whiteoak"
+    - "bajaj"
+  performance_keywords:
+    - "returns"
+    - "cagr"
+    - "annualised"
+    - "profit"
+    - "how much will"
+  educational_link: "https://groww.in/mutual-funds/amc/hdfc-mutual-funds"
+  factsheet_link: "https://www.hdfcfund.com/mutual-funds/factsheets"
