@@ -1,0 +1,36 @@
+# Local environments and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and VCS metadata
+.env*
+.git/
+.gitignore
+.github/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Docs and container files not needed by Vercel
+Doc/
+Architecture.md
+Implementation.md
+PRD.md
+Dockerfile
+.dockerignore
+.gcloudignore
+
+# Runtime data that is regenerated or not used by the app
+data/logs/
+data/raw/html/
+data/embeddings/vectors.npy
+data/embeddings/chunk_ids.json
+
+# Local artifacts
+*.log
