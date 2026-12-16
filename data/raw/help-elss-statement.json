@@ -1,0 +1,22 @@
+{
+  "doc_id": "help-elss-statement",
+  "source_id": "help-elss-statement",
+  "type": "help_faq",
+  "url": "https://groww.in/help/mutual-funds/order/how-to-download-tax-statement--for-elss--77",
+  "title": "What is a mutual funds ELSS report? | Groww Help",
+  "fetched_at": "2026-11-16T11:08:46.763913+00:00",
+  "fetched_date": "16 Nov 2026",
+  "scheme": null,
+  "facts": [],
+  "sections": [
+    {
+      "heading": "What is a mutual funds ELSS report?",
+      "text": "The ELSS (Equity Linked Savings Scheme) report shows your purchases in ELSS mutual funds and the total amount you invested in the selected financial year. Here's how you can download it: Go to your profile. Select the 'Reports' option. Under 'Tax', find 'Mutual Fund - ELSS statement'. Click on 'Download'. Note: The password to open the report is your PAN number in capital letters."
+    }
+  ],
+  "meta": {
+    "category": "statement"
+  },
+  "content_hash": "8bbce304a19937e3",
+  "bytes": 114143
+}

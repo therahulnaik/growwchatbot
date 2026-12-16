@@ -1,0 +1,30 @@
+{
+  "stage": "3_embedding",
+  "created_at": "2026-11-16T11:10:11.125007+00:00",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dimension": 384,
+  "chunk_count": 161,
+  "normalized": true,
+  "vector_db": {
+    "provider": "chromadb",
+    "collection": "groww_mf_facts",
+    "persist_dir": "data\\chroma",
+    "distance": "cosine"
+  },
+  "counts": {
+    "amc_article": 5,
+    "amc_overview": 1,
+    "amc_scheme": 3,
+    "blog_section": 8,
+    "help_faq": 3,
+    "reference": 12,
+    "scheme_card": 4,
+    "scheme_fact": 80,
+    "scheme_section": 45
+  },
+  "files": {
+    "vectors": "data/embeddings/vectors.npy",
+    "ids": "data/embeddings/chunk_ids.json",
+    "preview": "data/embeddings/embeddings.jsonl"
+  }
+}

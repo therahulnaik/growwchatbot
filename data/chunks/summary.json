@@ -1,0 +1,44 @@
+{
+  "stage": "2_chunking",
+  "created_at": "2026-11-16T11:09:04.943861+00:00",
+  "total_chunks": 161,
+  "by_type": {
+    "amc_overview": 1,
+    "amc_article": 5,
+    "amc_scheme": 3,
+    "scheme_card": 4,
+    "scheme_fact": 80,
+    "scheme_section": 45,
+    "help_faq": 3,
+    "blog_section": 8,
+    "reference": 12
+  },
+  "by_document": {
+    "amc-hdfc": 9,
+    "scheme-large-cap": 32,
+    "scheme-flexi-cap": 32,
+    "scheme-elss": 33,
+    "scheme-mid-cap": 32,
+    "help-elss-statement": 1,
+    "help-cas-cams": 1,
+    "help-profit-loss": 1,
+    "blog-capital-gains": 8,
+    "sebi-investor-education": 3,
+    "sebi-riskometer": 6,
+    "amfi-home": 3
+  },
+  "avg_chars": 341,
+  "strategy": {
+    "scheme_page": "scheme card + atomic fact chunks + heading-aware sections",
+    "amc_page": "AMC overview + editorial sections + tracked scheme list",
+    "help_faq": "FAQ article chunks",
+    "generic": "heading-aware sliding window"
+  },
+  "config": {
+    "section_max_chars": 700,
+    "section_overlap_chars": 120,
+    "section_min_chars": 40,
+    "include_neighbour_context": true
+  },
+  "file": "data/chunks/chunks.json"
+}

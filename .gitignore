@@ -2,7 +2,17 @@
 __pycache__/
 *.pyc
 .env
-data/
-!data/.gitkeep
+# Ignore local/generated data by default, but keep the prebuilt runtime
+# artifacts required by the Docker image.
+data/*
+!data/chroma/
+!data/chunks/
+!data/embeddings/
+!data/raw/
+!data/pipeline_state.json
+data/logs/
+data/raw/html/
+data/embeddings/vectors.npy
+data/embeddings/chunk_ids.json
 .DS_Store
 Thumbs.db

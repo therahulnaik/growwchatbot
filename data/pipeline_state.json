@@ -1,0 +1,231 @@
+{
+  "stages": {
+    "1_data_loading": {
+      "status": "ok",
+      "finished_at": "2026-11-16T11:09:00.028951+00:00",
+      "result": {
+        "stage": "1_data_loading",
+        "created_at": "2026-11-16T11:08:59.997111+00:00",
+        "source_count": 12,
+        "documents": [
+          {
+            "doc_id": "amc-hdfc",
+            "type": "amc_page",
+            "title": "HDFC Mutual Fund - AMC overview",
+            "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+            "fetched_date": "16 Nov 2026",
+            "sections": 2,
+            "facts": 10,
+            "bytes": 250514,
+            "file": "data\\raw\\amc-hdfc.json"
+          },
+          {
+            "doc_id": "scheme-large-cap",
+            "type": "scheme_page",
+            "title": "HDFC Large Cap Fund Direct Growth - Groww",
+            "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+            "fetched_date": "16 Nov 2026",
+            "sections": 6,
+            "facts": 20,
+            "bytes": 461008,
+            "file": "data\\raw\\scheme-large-cap.json"
+          },
+          {
+            "doc_id": "scheme-flexi-cap",
+            "type": "scheme_page",
+            "title": "HDFC Flexi Cap Direct Plan Growth - Groww",
+            "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+            "fetched_date": "16 Nov 2026",
+            "sections": 6,
+            "facts": 20,
+            "bytes": 506799,
+            "file": "data\\raw\\scheme-flexi-cap.json"
+          },
+          {
+            "doc_id": "scheme-elss",
+            "type": "scheme_page",
+            "title": "HDFC ELSS Tax Saver Fund Direct Plan Growth - Groww",
+            "url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+            "fetched_date": "16 Nov 2026",
+            "sections": 6,
+            "facts": 20,
+            "bytes": 460134,
+            "file": "data\\raw\\scheme-elss.json"
+          },
+          {
+            "doc_id": "scheme-mid-cap",
+            "type": "scheme_page",
+            "title": "HDFC Mid Cap Fund Direct Growth - Groww",
+            "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+            "fetched_date": "16 Nov 2026",
+            "sections": 6,
+            "facts": 20,
+            "bytes": 498351,
+            "file": "data\\raw\\scheme-mid-cap.json"
+          },
+          {
+            "doc_id": "help-elss-statement",
+            "type": "help_faq",
+            "title": "What is a mutual funds ELSS report? | Groww Help",
+            "url": "https://groww.in/help/mutual-funds/order/how-to-download-tax-statement--for-elss--77",
+            "fetched_date": "16 Nov 2026",
+            "sections": 1,
+            "facts": 0,
+            "bytes": 114143,
+            "file": "data\\raw\\help-elss-statement.json"
+          },
+          {
+            "doc_id": "help-cas-cams",
+            "type": "help_faq",
+            "title": "How do I generate my Consolidated Account Statement (CAS) from CAMS? | Groww Help",
+            "url": "https://groww.in/help/mutual-funds/mf-track-and-switch/how-to-generate-my-consolidated-account-statement--cas--from-the-cams-website--60",
+            "fetched_date": "16 Nov 2026",
+            "sections": 1,
+            "facts": 0,
+            "bytes": 116467,
+            "file": "data\\raw\\help-cas-cams.json"
+          },
+          {
+            "doc_id": "help-profit-loss",
+            "type": "help_faq",
+            "title": "Where can I get the Profit/Loss statement for tax? | Groww Help",
+            "url": "https://groww.in/help/my-account/ma-others/where-can-i-get-the-profit-loss-statement-for-tax",
+            "fetched_date": "16 Nov 2026",
+            "sections": 1,
+            "facts": 0,
+            "bytes": 113236,
+            "file": "data\\raw\\help-profit-loss.json"
+          },
+          {
+            "doc_id": "blog-capital-gains",
+            "type": "blog_article",
+            "title": "How To Get Capital Gains Statement For Mutual Fund Investments?",
+            "url": "https://groww.in/blog/how-to-get-capital-gains-statement-for-mutual-fund-investments",
+            "fetched_date": "16 Nov 2026",
+            "sections": 1,
+            "facts": 0,
+            "bytes": 165920,
+            "file": "data\\raw\\blog-capital-gains.json"
+          },
+          {
+            "doc_id": "sebi-investor-education",
+            "type": "generic",
+            "title": "SEBI Investor Education",
+            "url": "https://investor.sebi.gov.in/",
+            "fetched_date": "16 Nov 2026",
+            "sections": 1,
+            "facts": 0,
+            "bytes": 66205,
+            "file": "data\\raw\\sebi-investor-education.json"
+          },
+          {
+            "doc_id": "sebi-riskometer",
+            "type": "generic",
+            "title": "SEBI Riskometer explained",
+            "url": "https://investor.sebi.gov.in/riskometer.html",
+            "fetched_date": "16 Nov 2026",
+            "sections": 1,
+            "facts": 0,
+            "bytes": 15784,
+            "file": "data\\raw\\sebi-riskometer.json"
+          },
+          {
+            "doc_id": "amfi-home",
+            "type": "generic",
+            "title": "AMFI - Association of Mutual Funds in India",
+            "url": "https://www.amfiindia.com/",
+            "fetched_date": "16 Nov 2026",
+            "sections": 1,
+            "facts": 0,
+            "bytes": 253512,
+            "file": "data\\raw\\amfi-home.json"
+          }
+        ],
+        "failures": []
+      }
+    },
+    "2_chunking": {
+      "status": "ok",
+      "finished_at": "2026-11-16T11:09:04.949718+00:00",
+      "result": {
+        "stage": "2_chunking",
+        "created_at": "2026-11-16T11:09:04.943861+00:00",
+        "total_chunks": 161,
+        "by_type": {
+          "amc_overview": 1,
+          "amc_article": 5,
+          "amc_scheme": 3,
+          "scheme_card": 4,
+          "scheme_fact": 80,
+          "scheme_section": 45,
+          "help_faq": 3,
+          "blog_section": 8,
+          "reference": 12
+        },
+        "by_document": {
+          "amc-hdfc": 9,
+          "scheme-large-cap": 32,
+          "scheme-flexi-cap": 32,
+          "scheme-elss": 33,
+          "scheme-mid-cap": 32,
+          "help-elss-statement": 1,
+          "help-cas-cams": 1,
+          "help-profit-loss": 1,
+          "blog-capital-gains": 8,
+          "sebi-investor-education": 3,
+          "sebi-riskometer": 6,
+          "amfi-home": 3
+        },
+        "avg_chars": 341,
+        "strategy": {
+          "scheme_page": "scheme card + atomic fact chunks + heading-aware sections",
+          "amc_page": "AMC overview + editorial sections + tracked scheme list",
+          "help_faq": "FAQ article chunks",
+          "generic": "heading-aware sliding window"
+        },
+        "config": {
+          "section_max_chars": 700,
+          "section_overlap_chars": 120,
+          "section_min_chars": 40,
+          "include_neighbour_context": true
+        },
+        "file": "data/chunks/chunks.json"
+      }
+    },
+    "3_embedding": {
+      "status": "ok",
+      "finished_at": "2026-11-16T11:10:11.132510+00:00",
+      "result": {
+        "stage": "3_embedding",
+        "created_at": "2026-11-16T11:10:11.125007+00:00",
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "dimension": 384,
+        "chunk_count": 161,
+        "normalized": true,
+        "vector_db": {
+          "provider": "chromadb",
+          "collection": "groww_mf_facts",
+          "persist_dir": "data\\chroma",
+          "distance": "cosine"
+        },
+        "counts": {
+          "amc_article": 5,
+          "amc_overview": 1,
+          "amc_scheme": 3,
+          "blog_section": 8,
+          "help_faq": 3,
+          "reference": 12,
+          "scheme_card": 4,
+          "scheme_fact": 80,
+          "scheme_section": 45
+        },
+        "files": {
+          "vectors": "data/embeddings/vectors.npy",
+          "ids": "data/embeddings/chunk_ids.json",
+          "preview": "data/embeddings/embeddings.jsonl"
+        }
+      }
+    }
+  },
+  "updated_at": "2026-11-16T11:10:11.132518+00:00"
+}

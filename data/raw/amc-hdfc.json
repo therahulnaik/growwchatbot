@@ -1,0 +1,229 @@
+{
+  "doc_id": "amc-hdfc",
+  "source_id": "amc-hdfc",
+  "type": "amc_page",
+  "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+  "title": "HDFC Mutual Fund - AMC overview",
+  "fetched_at": "2026-11-16T11:08:36.807227+00:00",
+  "fetched_date": "16 Nov 2026",
+  "scheme": null,
+  "facts": [
+    {
+      "key": "fund_house",
+      "label": "Fund house",
+      "value": "HDFC Mutual Fund"
+    },
+    {
+      "key": "amc_incorporation",
+      "label": "AMC incorporation date",
+      "value": "1999-12-10T00:00"
+    },
+    {
+      "key": "sponsor",
+      "label": "Sponsor",
+      "value": "HDFC Ltd., Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments)"
+    },
+    {
+      "key": "trustee",
+      "label": "Trustee",
+      "value": "HDFC Trustee Company Ltd"
+    },
+    {
+      "key": "md",
+      "label": "Managing Director",
+      "value": "Mr. Navneet Munot"
+    },
+    {
+      "key": "cio",
+      "label": "Chief Investment Officer",
+      "value": "Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra"
+    },
+    {
+      "key": "compliance_officer",
+      "label": "Compliance officer",
+      "value": "Ms. Supriya Sapre"
+    },
+    {
+      "key": "investor_service_officer",
+      "label": "Investor service officer",
+      "value": "Mr. Sameer Sakseria"
+    },
+    {
+      "key": "registered_address",
+      "label": "Registered address",
+      "value": "\"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020"
+    },
+    {
+      "key": "total_aum",
+      "label": "Total AUM",
+      "value": "INR 933,671 crore"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "HDFC Mutual Fund",
+      "text": "HDFC Asset Management Company Ltd., or HDFC Mutual Fund, is currently the largest mutual fund and actively managed equity mutual fund in India. It is one of the most profitable asset management companies (AMC) in the country. The company serviced more than 75000 empanelled distribution partners through 210 branches spread across more than 200 cities in India. HDFC Asset Management Company Ltd. received approval to act as an AMC from SEBI back on 30 June 2000 under the registration number MF/044/00/6. It also offers portfolio management/non-binding investment advisory services since 18 September 2016 under the registration code PM /INP000000506 from SEBI."
+    },
+    {
+      "heading": "How to invest in HDFC Mutual Funds?",
+      "text": "Mutual Fund investment not only provides a lot of benefits but can also help in reducing the risk by investing in diverse portfolios. If you are looking to invest in HDFC Bank Mutual funds, such an investment can be made online as well as offline. The HDFC mutual fund application via offline mode can be done by filling up an investment application form. If you prefer to do it online, the prerequisites of how can you invest in HDFC MF online is given below. The applicant should be an existing HDFC Bank account holder The applicant should be KYC Compliant The status of the Savings Bank Account needs to be Single or Either/Survivor The Account Opening Application Form needs to be signed by all the Bank Account Holders However, you can also invest in HDFC Mutual Funds online on Groww; the steps for which are given below: How to Invest in HDFC MF on Groww Investing in HDFC Bank Mutual Fund online is a convenient process and you can do so by following the few simple steps mentioned below: Step 1. Log-in to your Groww account or register if you don’t have one. Step 2. Upload your identity proof documents (Aadhaar, Voter ID, PAN, Passport, Driving License, Central or State Government ID card, etc.) Step 3. Upload your proof of address documents (any identity proof documents with your permanent address, etc.) Step 4. Select the investment period of your preference. Step 5. Choose your risk appetite - low, mid, or high. Step 6. Choose your preferred HDFC Bank Mutual Fund . Step 7. Click on “Invest One Time” if you want to invest a lump sum amount or “Start SIP” if you want to invest via SIP. The HDFC Mutual Fund in India you have invested in will show in your Groww account within 3 to 4 working days."
+    }
+  ],
+  "schemes": [
+    {
+      "name": "HDFC Flexi Cap Fund",
+      "search_id": "hdfc-equity-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Flexi Cap",
+      "expense_ratio": "0.74",
+      "exit_load": "Exit load of 1% if redeemed within 1 year",
+      "min_sip": 100,
+      "aum_crore": 110441
+    },
+    {
+      "name": "HDFC Defence Fund",
+      "search_id": "hdfc-defence-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Thematic",
+      "expense_ratio": "0.89",
+      "exit_load": "Exit load of 1%, if redeemed within 1 year.",
+      "min_sip": 100,
+      "aum_crore": 11130
+    },
+    {
+      "name": "HDFC Mid Cap Fund",
+      "search_id": "hdfc-mid-cap-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Mid Cap",
+      "expense_ratio": "0.73",
+      "exit_load": "Exit load of 1% if redeemed within 1 year.",
+      "min_sip": 100,
+      "aum_crore": 100687
+    },
+    {
+      "name": "HDFC Silver ETF FoF",
+      "search_id": "hdfc-silver-etf-fof-direct-growth",
+      "category": "Commodities",
+      "sub_category": "Silver",
+      "expense_ratio": "0.22",
+      "exit_load": "Exit load of 1%, if redeemed within 15 days.",
+      "min_sip": 100,
+      "aum_crore": 3787
+    },
+    {
+      "name": "HDFC Pharma And Healthcare Fund",
+      "search_id": "hdfc-pharma-and-healthcare-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Sectoral",
+      "expense_ratio": "1.01",
+      "exit_load": "Exit load of 1%, if redeemed within 30 days.",
+      "min_sip": 100,
+      "aum_crore": 3665
+    },
+    {
+      "name": "HDFC NIFTY 50 Index Fund",
+      "search_id": "hdfc-nifty-50-index-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Large Cap",
+      "expense_ratio": "0.29",
+      "exit_load": "Exit load of 0.25% if redeemed within 3 days",
+      "min_sip": 100,
+      "aum_crore": 22727
+    },
+    {
+      "name": "HDFC Small Cap Fund",
+      "search_id": "hdfc-small-cap-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Small Cap",
+      "expense_ratio": "0.79",
+      "exit_load": "Exit load of 1% if redeemed within 1 year",
+      "min_sip": 100,
+      "aum_crore": 38960
+    },
+    {
+      "name": "HDFC Balanced Advantage Fund",
+      "search_id": "hdfc-balanced-advantage-fund-direct-growth",
+      "category": "Hybrid",
+      "sub_category": "Dynamic Asset Allocation",
+      "expense_ratio": "0.76",
+      "exit_load": "Exit Load for units in excess of 15% of the investment,1% will be charged for redemption within 1 year.",
+      "min_sip": 100,
+      "aum_crore": 101431
+    },
+    {
+      "name": "HDFC Multi Cap Fund",
+      "search_id": "hdfc-multi-cap-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Multi Cap",
+      "expense_ratio": "0.95",
+      "exit_load": "Exit load of 1% if redeemed within 1 year.",
+      "min_sip": 100,
+      "aum_crore": 19080
+    },
+    {
+      "name": "HDFC Transportation and Logistics Fund",
+      "search_id": "hdfc-transportation-and-logistics-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Sectoral",
+      "expense_ratio": "1.13",
+      "exit_load": "Exit load of 1%, if redeemed within 30 days.",
+      "min_sip": 100,
+      "aum_crore": 2004
+    },
+    {
+      "name": "HDFC Focused Fund",
+      "search_id": "hdfc-focused-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Focused",
+      "expense_ratio": "0.82",
+      "exit_load": "Exit load of 1% if redeemed within 1 year",
+      "min_sip": 100,
+      "aum_crore": 26955
+    },
+    {
+      "name": "HDFC BSE Sensex Index Fund",
+      "search_id": "hdfc-bse-sensex-index-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Large Cap",
+      "expense_ratio": "0.23",
+      "exit_load": "Exit load of 0.25% if redeemed within 3 days",
+      "min_sip": 100,
+      "aum_crore": 8216
+    },
+    {
+      "name": "HDFC Large Cap Fund",
+      "search_id": "hdfc-large-cap-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Large Cap",
+      "expense_ratio": "1.0",
+      "exit_load": "Exit load of 1% if redeemed within 1 year",
+      "min_sip": 100,
+      "aum_crore": 37466
+    },
+    {
+      "name": "HDFC Liquid Fund",
+      "search_id": "hdfc-liquid-fund-direct-growth",
+      "category": "Debt",
+      "sub_category": "Liquid",
+      "expense_ratio": "0.2",
+      "exit_load": "Exit load of 0.0070% if redeemed within 1 day, 0.0065% if redeemed within 2 days, 0.0060% if redeemed within 3 days, 0.0055% if redeemed within 4 days, 0.0050% if redeemed within 5 days, 0.0045% if redeemed within 6 days.",
+      "min_sip": 100,
+      "aum_crore": 71083
+    },
+    {
+      "name": "HDFC Large & Mid Cap Fund",
+      "search_id": "hdfc-large-mid-cap-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Large & MidCap",
+      "expense_ratio": "0.91",
+      "exit_load": "Exit load of 1% if redeemed within 1 year",
+      "min_sip": 100,
+      "aum_crore": 28087
+    }
+  ],
+  "meta": {
+    "total_schemes_on_page": 84
+  },
+  "content_hash": "b954ef503902c785",
+  "bytes": 250514
+}

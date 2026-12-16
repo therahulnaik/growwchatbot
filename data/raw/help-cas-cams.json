@@ -1,0 +1,22 @@
+{
+  "doc_id": "help-cas-cams",
+  "source_id": "help-cas-cams",
+  "type": "help_faq",
+  "url": "https://groww.in/help/mutual-funds/mf-track-and-switch/how-to-generate-my-consolidated-account-statement--cas--from-the-cams-website--60",
+  "title": "How do I generate my Consolidated Account Statement (CAS) from CAMS? | Groww Help",
+  "fetched_at": "2026-11-16T11:08:48.642715+00:00",
+  "fetched_date": "16 Nov 2026",
+  "scheme": null,
+  "facts": [],
+  "sections": [
+    {
+      "heading": "How do I generate my Consolidated Account Statement (CAS) from CAMS?",
+      "text": "To get your CAS, follow these steps: Visit the official CAMS website. Click on 'MF Investor.' Select 'Statement' and then choose 'CAS - CAMS+KFintech.' Enter the following details: Statement Type: Detailed Period: Specific Period (From 1st Jan 1990 to the present date) Folio Listing: With zero balance folios Email ID: Linked to your investments Password: PAN number in uppercase Submit the details. You'll receive your CAS via email from [email protected] in PDF format. You can click on the 'CAMS' button below to go directly to the CAS - CAMS+KFintech page."
+    }
+  ],
+  "meta": {
+    "category": "statement"
+  },
+  "content_hash": "0e6c4421ddd3231a",
+  "bytes": 116467
+}

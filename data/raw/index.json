@@ -1,0 +1,140 @@
+{
+  "stage": "1_data_loading",
+  "created_at": "2026-11-16T11:08:59.997111+00:00",
+  "source_count": 12,
+  "documents": [
+    {
+      "doc_id": "amc-hdfc",
+      "type": "amc_page",
+      "title": "HDFC Mutual Fund - AMC overview",
+      "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+      "fetched_date": "16 Nov 2026",
+      "sections": 2,
+      "facts": 10,
+      "bytes": 250514,
+      "file": "data\\raw\\amc-hdfc.json"
+    },
+    {
+      "doc_id": "scheme-large-cap",
+      "type": "scheme_page",
+      "title": "HDFC Large Cap Fund Direct Growth - Groww",
+      "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "fetched_date": "16 Nov 2026",
+      "sections": 6,
+      "facts": 20,
+      "bytes": 461008,
+      "file": "data\\raw\\scheme-large-cap.json"
+    },
+    {
+      "doc_id": "scheme-flexi-cap",
+      "type": "scheme_page",
+      "title": "HDFC Flexi Cap Direct Plan Growth - Groww",
+      "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "fetched_date": "16 Nov 2026",
+      "sections": 6,
+      "facts": 20,
+      "bytes": 506799,
+      "file": "data\\raw\\scheme-flexi-cap.json"
+    },
+    {
+      "doc_id": "scheme-elss",
+      "type": "scheme_page",
+      "title": "HDFC ELSS Tax Saver Fund Direct Plan Growth - Groww",
+      "url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "fetched_date": "16 Nov 2026",
+      "sections": 6,
+      "facts": 20,
+      "bytes": 460134,
+      "file": "data\\raw\\scheme-elss.json"
+    },
+    {
+      "doc_id": "scheme-mid-cap",
+      "type": "scheme_page",
+      "title": "HDFC Mid Cap Fund Direct Growth - Groww",
+      "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "fetched_date": "16 Nov 2026",
+      "sections": 6,
+      "facts": 20,
+      "bytes": 498351,
+      "file": "data\\raw\\scheme-mid-cap.json"
+    },
+    {
+      "doc_id": "help-elss-statement",
+      "type": "help_faq",
+      "title": "What is a mutual funds ELSS report? | Groww Help",
+      "url": "https://groww.in/help/mutual-funds/order/how-to-download-tax-statement--for-elss--77",
+      "fetched_date": "16 Nov 2026",
+      "sections": 1,
+      "facts": 0,
+      "bytes": 114143,
+      "file": "data\\raw\\help-elss-statement.json"
+    },
+    {
+      "doc_id": "help-cas-cams",
+      "type": "help_faq",
+      "title": "How do I generate my Consolidated Account Statement (CAS) from CAMS? | Groww Help",
+      "url": "https://groww.in/help/mutual-funds/mf-track-and-switch/how-to-generate-my-consolidated-account-statement--cas--from-the-cams-website--60",
+      "fetched_date": "16 Nov 2026",
+      "sections": 1,
+      "facts": 0,
+      "bytes": 116467,
+      "file": "data\\raw\\help-cas-cams.json"
+    },
+    {
+      "doc_id": "help-profit-loss",
+      "type": "help_faq",
+      "title": "Where can I get the Profit/Loss statement for tax? | Groww Help",
+      "url": "https://groww.in/help/my-account/ma-others/where-can-i-get-the-profit-loss-statement-for-tax",
+      "fetched_date": "16 Nov 2026",
+      "sections": 1,
+      "facts": 0,
+      "bytes": 113236,
+      "file": "data\\raw\\help-profit-loss.json"
+    },
+    {
+      "doc_id": "blog-capital-gains",
+      "type": "blog_article",
+      "title": "How To Get Capital Gains Statement For Mutual Fund Investments?",
+      "url": "https://groww.in/blog/how-to-get-capital-gains-statement-for-mutual-fund-investments",
+      "fetched_date": "16 Nov 2026",
+      "sections": 1,
+      "facts": 0,
+      "bytes": 165920,
+      "file": "data\\raw\\blog-capital-gains.json"
+    },
+    {
+      "doc_id": "sebi-investor-education",
+      "type": "generic",
+      "title": "SEBI Investor Education",
+      "url": "https://investor.sebi.gov.in/",
+      "fetched_date": "16 Nov 2026",
+      "sections": 1,
+      "facts": 0,
+      "bytes": 66205,
+      "file": "data\\raw\\sebi-investor-education.json"
+    },
+    {
+      "doc_id": "sebi-riskometer",
+      "type": "generic",
+      "title": "SEBI Riskometer explained",
+      "url": "https://investor.sebi.gov.in/riskometer.html",
+      "fetched_date": "16 Nov 2026",
+      "sections": 1,
+      "facts": 0,
+      "bytes": 15784,
+      "file": "data\\raw\\sebi-riskometer.json"
+    },
+    {
+      "doc_id": "amfi-home",
+      "type": "generic",
+      "title": "AMFI - Association of Mutual Funds in India",
+      "url": "https://www.amfiindia.com/",
+      "fetched_date": "16 Nov 2026",
+      "sections": 1,
+      "facts": 0,
+      "bytes": 253512,
+      "file": "data\\raw\\amfi-home.json"
+    }
+  ],
+  "failures": []
+}

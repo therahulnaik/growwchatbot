@@ -1,0 +1,172 @@
+{
+  "doc_id": "scheme-flexi-cap",
+  "source_id": "scheme-flexi-cap",
+  "type": "scheme_page",
+  "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+  "title": "HDFC Flexi Cap Direct Plan Growth - Groww",
+  "fetched_at": "2026-11-16T11:08:40.878724+00:00",
+  "fetched_date": "16 Nov 2026",
+  "scheme": {
+    "name": "HDFC Flexi Cap Direct Plan Growth",
+    "short_name": "HDFC Flexi Cap Fund",
+    "amc": "HDFC Mutual Fund",
+    "category": "Equity",
+    "sub_category": "Flexi Cap",
+    "plan": "Direct",
+    "option": "Growth",
+    "isin": "INF179K01UT0",
+    "scheme_code": "118955",
+    "search_id": "hdfc-equity-fund-direct-growth",
+    "riskometer": "Very High",
+    "benchmark": "NIFTY 500 Total Return Index",
+    "expense_ratio": "0.74",
+    "exit_load": "Exit load of 1% if redeemed within 1 year\r\n",
+    "min_sip_investment": 100,
+    "min_lumpsum": 100,
+    "lock_in": "No lock-in",
+    "aum_crore": 110441.27,
+    "fund_managers": [
+      "Dhruv Muchhal",
+      "Amit Ganatra"
+    ],
+    "launch_date": "01-Jan-2013",
+    "registrar": "CAMS",
+    "sid_url": "https://www.hdfcfund.com",
+    "amc_page_url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds"
+  },
+  "facts": [
+    {
+      "key": "expense_ratio",
+      "label": "Expense ratio",
+      "value": "0.74%"
+    },
+    {
+      "key": "exit_load",
+      "label": "Exit load",
+      "value": "Exit load of 1% if redeemed within 1 year"
+    },
+    {
+      "key": "min_sip_investment",
+      "label": "Minimum SIP investment",
+      "value": "INR 100"
+    },
+    {
+      "key": "min_investment_amount",
+      "label": "Minimum lumpsum investment",
+      "value": "INR 100"
+    },
+    {
+      "key": "lock_in",
+      "label": "Lock-in period",
+      "value": "No lock-in"
+    },
+    {
+      "key": "riskometer",
+      "label": "Riskometer",
+      "value": "Very High"
+    },
+    {
+      "key": "benchmark_name",
+      "label": "Benchmark",
+      "value": "NIFTY 500 Total Return Index"
+    },
+    {
+      "key": "aum",
+      "label": "Fund size (AUM)",
+      "value": "INR 110,441 crore"
+    },
+    {
+      "key": "fund_manager",
+      "label": "Fund manager",
+      "value": "Dhruv Muchhal, Amit Ganatra"
+    },
+    {
+      "key": "fund_house",
+      "label": "Fund house",
+      "value": "HDFC Mutual Fund"
+    },
+    {
+      "key": "registrar_agent",
+      "label": "Registrar and transfer agent",
+      "value": "CAMS"
+    },
+    {
+      "key": "launch_date",
+      "label": "Launch date",
+      "value": "01-Jan-2013"
+    },
+    {
+      "key": "stamp_duty",
+      "label": "Stamp duty",
+      "value": "0.005% (from July 1st, 2020)"
+    },
+    {
+      "key": "portfolio_turnover",
+      "label": "Portfolio turnover",
+      "value": "29%"
+    },
+    {
+      "key": "nav",
+      "label": "NAV",
+      "value": "INR 2,364"
+    },
+    {
+      "key": "nav_date",
+      "label": "NAV date",
+      "value": "13-Nov-2026"
+    },
+    {
+      "key": "category",
+      "label": "Category",
+      "value": "Equity"
+    },
+    {
+      "key": "sub_category",
+      "label": "Sub-category",
+      "value": "Flexi Cap"
+    },
+    {
+      "key": "plan_type",
+      "label": "Plan",
+      "value": "Direct"
+    },
+    {
+      "key": "scheme_type",
+      "label": "Option",
+      "value": "Growth"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "About the scheme",
+      "text": "The scheme seeks to generate capital appreciation / income from a portfolio, predominantly invested in equity & equity related instruments."
+    },
+    {
+      "heading": "Minimum investments",
+      "text": "Min. for 1st investment ₹100 Min. for 2nd investment ₹100 Min. for SIP ₹100 Min. for 1st investment ₹100 Min. for 2nd investment ₹100 Min. for 1st investment ₹100 Min. for 1st investment ₹100 Min. for 2nd investment ₹100 Min. for 2nd investment Min. for SIP ₹100 Min. for SIP Understand terms Annualised returns Average of the yearly returns of a mutual fund over a given period. Absolute returns The total return of a mutual fund over a given period. Returns and rankings Annualised returns Absolute returns Name 3Y 5Y 10Y All Fund returns +17.7% +16.7% +16.5% +16.1% Category average ( Equity Flexi Cap ) +13.3% +10.8% +14.3% +14.3% Rank ( Equity Flexi Cap ) 8 2 3 -- Understand terms Annualised returns Average of the yearly returns of a mutual fund over a given period. Absolute returns The total return of a mutual fund over a given period."
+    },
+    {
+      "heading": "Tax implication",
+      "text": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%. Compare similar funds Name 1Y 3Y Fund Size(Cr) ITI Flexi Cap Fund Direct Growth +15.91% +19.80% 1,620.64 Bank of India Flexi Cap Fund Direct Growth +11.34% +18.68% 3,137.40 360 ONE Flexicap Fund Direct Growth +10.50% +18.59% 2,200.58 HDFC Flexi Cap Direct Plan Growth +4.38% +17.70% 1,10,441.27 HSBC Flexi Cap Fund Direct Growth +8.19% +16.83% 5,610.75 Compare"
+    },
+    {
+      "heading": "About HDFC Flexi Cap Direct Plan Growth",
+      "text": "HDFC Flexi Cap Direct Plan Growth is a Equity Mutual Fund Scheme launched by HDFC Mutual Fund. This scheme was made available to investors on 10 Dec 1999. Dhruv Muchhal is the Current Fund Manager of HDFC Flexi Cap Direct Plan Growth fund. The fund currently has an Asset Under Management(AUM) of ₹9,33,671 Cr and the Latest NAV as of 13 Nov 2026 is ₹2,363.76. The HDFC Flexi Cap Direct Plan Growth is rated Very High risk. Minimum SIP Investment is set to ₹100. Minimum Lumpsum Investment is ₹100. Exit load of 1% if redeemed within 1 year ; Investment Objective The scheme seeks to generate capital appreciation / income from a portfolio, predominantly invested in equity & equity related instruments. Fund benchmark NIFTY 500 Total Return Index Scheme Information Document(SID) HDFC Flexi Cap Direct Plan Growth is a Equity Mutual Fund Scheme launched by HDFC Mutual Fund. This scheme was made available to investors on 10 Dec 1999. Dhruv Muchhal is the Current Fund Manager of HDFC Flexi Cap Direct Plan Growth fund. The fund currently has an Asset Under Management(AUM) of ₹9,33,671 Cr and the Latest NAV as of 13 Nov 2026 is ₹2,363.76. The HDFC Flexi Cap Direct Plan Growth is rated Very High risk. Minimum SIP Investment is set to ₹100. Minimum Lumpsum Investment is ₹100. Exit load of 1% if redeemed within 1 year ; Investment Objective The scheme seeks to generate capital appreciation / income from a portfolio, predominantly invested in equity & equity related instruments."
+    },
+    {
+      "heading": "Investment objective",
+      "text": "The scheme seeks to generate capital appreciation / income from a portfolio, predominantly invested in equity & equity related instruments. Fund benchmark NIFTY 500 Total Return Index Scheme Information Document(SID) Fund benchmark NIFTY 500 Total Return Index Scheme Information Document(SID) Fund house HDFC Mutual Fund Rank (total assets) #2 in India Total AUM ₹9,33,671.14 Cr Date of Incorporation 10 Dec 1999 Phone 022 – 66316333 E-mail [email protected] Website http://www.hdfcfund.com Launch Date 10 Dec 1999 Address \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020 Custodian Deutsche Bank Registrar & Transfer Agent Cams Email [email protected] Website www.camsonline.com Address 7th Floor, Tower II, Rayala Towers, 158, Anna Salai, Fund house"
+    },
+    {
+      "heading": "Fund house",
+      "text": "HDFC Mutual Fund Rank (total assets) #2 in India Total AUM ₹9,33,671.14 Cr Date of Incorporation 10 Dec 1999 Phone 022 – 66316333 E-mail [email protected] Website http://www.hdfcfund.com Launch Date 10 Dec 1999 Address \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020 Custodian Deutsche Bank Registrar & Transfer Agent Cams Email [email protected] Website www.camsonline.com Address 7th Floor, Tower II, Rayala Towers, 158, Anna Salai, HDFC Mutual Fund Rank (total assets) #2 in India Total AUM ₹9,33,671.14 Cr Date of Incorporation 10 Dec 1999 Phone 022 – 66316333 E-mail [email protected] Website http://www.hdfcfund.com Launch Date 10 Dec 1999 Address \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020 Rank (total assets) #2 in India Total AUM ₹9,33,671.14 Cr Date of Incorporation 10 Dec 1999 Rank (total assets) #2 in India"
+    }
+  ],
+  "meta": {
+    "description": "HDFC Flexi Cap Direct Plan Growth is Flexi Cap Equity mutual fund with risk-reward rating of 5/10. It has track record of 13 years, with three year return of 17.7. Risk is Very High",
+    "nav_date": "13-Nov-2026",
+    "statement_note": "Statement downloads are covered by the Groww help pages in this corpus."
+  },
+  "content_hash": "a5620eee139f1752",
+  "bytes": 506799
+}
