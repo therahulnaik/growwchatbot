@@ -1,111 +1,186 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <title>Groww MF Facts Assistant</title>
   <link rel="icon" href="data:," />
+  <script>
+    /* Set the theme before CSS paints so there is no flash on reload. */
+    (function () {
+      try {
+        var saved = localStorage.getItem("groww-theme");
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="static/styles.css" />
 </head>
 <body>
-  <header>
-    <div class="brand"><span class="logo">G</span> Groww MF Facts Assistant</div>
-    <div class="pill">Facts-only. No investment advice.</div>
-  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">G</span>
+        <span class="brand-text"><strong>Groww MF Facts</strong><small>RAG assistant</small></span>
+      </div>
 
-  <nav class="tabs">
-    <button data-view="chat" class="active">Ask</button>
-    <button data-view="pipeline">Pipeline</button>
-    <button data-view="sources">Sources</button>
-  </nav>
+      <div class="market-legend" aria-label="Colour scheme inspired by Indian stock exchanges">
+        <span class="legend up">▲ NSE · green</span>
+        <span class="legend down">▼ BSE · red</span>
+      </div>
 
-  <main>
-    <section id="view-chat" class="view">
-      <div class="chat-grid">
-        <div class="card">
-          <p class="welcome">Ask a factual question about HDFC Large Cap, Flexi Cap, ELSS Tax Saver or Mid Cap schemes.</p>
-          <div class="examples" id="examples"></div>
-          <form class="ask" id="ask-form">
-            <input id="question" autocomplete="off" placeholder="e.g. What is the ELSS lock-in period?" maxlength="500" />
-            <button class="primary" id="ask-button" type="submit">Ask</button>
-          </form>
-          <p class="small">Answers come only from the public pages loaded in this demo and always include one source link. Do not enter PAN, Aadhaar, account numbers, OTPs, emails or phone numbers.</p>
-          <div id="answer"></div>
+      <nav class="tabs" aria-label="Views">
+        <button type="button" data-view="chat" class="active">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>
+          <span>Ask</span>
+        </button>
+        <button type="button" data-view="pipeline">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v4H4zM14 5h6v4h-6zM9 15h6v4H9zM12 9v6M7 9v3h10V9"/></svg>
+          <span>Pipeline</span>
+        </button>
+        <button type="button" data-view="sources">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>
+          <span>Sources</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-note"><span class="status-dot"></span> Facts-only · no advice</div>
+        <p>Public Groww pages only. One citation per answer. No portfolio, return or advice questions.</p>
+        <p class="side-small">No PAN, Aadhaar, account numbers, OTPs, emails or phone numbers.</p>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">Ask the facts desk</h1>
+          <p id="view-subtitle">Grounded answers from the loaded HDFC scheme pages.</p>
         </div>
+        <div class="topbar-actions">
+          <span class="pill">Facts-only. No investment advice.</span>
+          <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light / dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </header>
 
-        <div class="card">
-          <div class="trace-head">
-            <h3>Pipeline trace</h3>
-            <span class="badge blue" id="mode-badge">RAG</span>
+      <main>
+        <section id="view-chat" class="view">
+          <div class="chat-layout">
+            <section class="chat-panel">
+              <div class="conversation" id="conversation" aria-live="polite">
+                <div class="empty-state" id="chat-empty">
+                  <div class="empty-mark">G</div>
+                  <h2>What would you like to verify?</h2>
+                  <p>Ask a factual question about HDFC Large Cap, Flexi Cap, ELSS Tax Saver or Mid Cap schemes.</p>
+                  <div class="examples" id="examples"></div>
+                </div>
+
+                <div id="history"></div>
+
+                <div class="msg assistant is-empty" id="answer-row">
+                  <div class="avatar">G</div>
+                  <div class="msg-body" id="answer"></div>
+                </div>
+              </div>
+
+              <form class="composer" id="ask-form">
+                <input id="question" autocomplete="off" placeholder="Ask a factual question…" maxlength="500" aria-label="Your question" />
+                <button class="primary" id="ask-button" type="submit">
+                  <span>Ask</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button class="icon-button subtle" id="clear-chat" type="button" aria-label="Clear conversation" title="Clear conversation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
+                </button>
+              </form>
+              <p class="small composer-note">Answers come only from the public pages loaded in this demo and always include one source link.</p>
+            </section>
+
+            <aside class="inspector" aria-label="Pipeline inspector">
+              <div class="inspector-head">
+                <h3>Pipeline trace</h3>
+                <span class="badge blue" id="mode-badge">RAG</span>
+              </div>
+              <p class="muted" id="trace-empty">Ask a question to inspect each stage: guardrail, loaded sources, chunks, query embedding, retrieval scores, prompt and model output.</p>
+              <div id="trace-body" class="hidden"></div>
+            </aside>
           </div>
-          <p class="muted" id="trace-empty">Ask a question to inspect each stage: guardrail, loaded sources, chunks, query embedding, retrieval scores, prompt and model output.</p>
-          <div id="trace-body" class="hidden"></div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section id="view-pipeline" class="view hidden">
-      <div class="counts" id="counts"></div>
-      <div class="stage-grid">
-        <div class="card stage-card">
-          <div class="stage-top"><h3><span class="stage-num">1</span> Data loading</h3><span class="badge green">public pages</span></div>
-          <p class="muted">Each page is fetched once and stored as a normalised JSON snapshot plus raw HTML.</p>
-          <div class="doc-list" id="doc-table"></div>
-          <pre id="raw-preview" class="hidden"></pre>
-        </div>
+        <section id="view-pipeline" class="view hidden">
+          <div class="counts" id="counts"></div>
+          <div class="stage-grid">
+            <div class="card stage-card">
+              <div class="stage-top"><h3><span class="stage-num">1</span> Data loading</h3><span class="badge green">public pages</span></div>
+              <p class="muted">Each page is fetched once and stored as a normalised JSON snapshot plus raw HTML.</p>
+              <div class="doc-list" id="doc-table"></div>
+              <pre id="raw-preview" class="hidden"></pre>
+            </div>
 
-        <div class="card stage-card">
-          <div class="stage-top"><h3><span class="stage-num">2</span> Chunking</h3><span class="badge green" id="chunk-badge">type-aware</span></div>
-          <p class="muted">Scheme facts become atomic chunks; narrative sections and FAQ pages use sentence-aware windows.</p>
-          <dl class="kv" id="chunk-summary"></dl>
-        </div>
+            <div class="card stage-card">
+              <div class="stage-top"><h3><span class="stage-num">2</span> Chunking</h3><span class="badge green" id="chunk-badge">type-aware</span></div>
+              <p class="muted">Scheme facts become atomic chunks; narrative sections and FAQ pages use sentence-aware windows.</p>
+              <dl class="kv" id="chunk-summary"></dl>
+            </div>
 
-        <div class="card stage-card">
-          <div class="stage-top"><h3><span class="stage-num">3</span> Embedding</h3><span class="badge green" id="embed-badge">MiniLM</span></div>
-          <dl class="kv" id="embed-summary"></dl>
-          <div id="embed-samples"></div>
-        </div>
+            <div class="card stage-card">
+              <div class="stage-top"><h3><span class="stage-num">3</span> Embedding</h3><span class="badge green" id="embed-badge">MiniLM</span></div>
+              <dl class="kv" id="embed-summary"></dl>
+              <div id="embed-samples"></div>
+            </div>
 
-        <div class="card stage-card">
-          <div class="stage-top"><h3><span class="stage-num">4</span> Retrieval</h3><span class="badge green">ChromaDB</span></div>
-          <dl class="kv" id="retrieval-summary"></dl>
-          <p class="small">A light lexical + scheme/fact re-rank runs on top of cosine similarity so exact fact chunks win.</p>
-          <div id="log-table"></div>
-        </div>
+            <div class="card stage-card">
+              <div class="stage-top"><h3><span class="stage-num">4</span> Retrieval</h3><span class="badge green">ChromaDB</span></div>
+              <dl class="kv" id="retrieval-summary"></dl>
+              <p class="small">A light lexical + scheme/fact re-rank runs on top of cosine similarity so exact fact chunks win.</p>
+              <div id="log-table"></div>
+            </div>
 
-        <div class="card stage-card">
-          <div class="stage-top"><h3><span class="stage-num">5</span> Generation</h3><span class="badge green" id="llm-badge">Groq</span></div>
-          <dl class="kv" id="llm-summary"></dl>
-          <p class="small">Guardrails run before the LLM; answers are limited to three sentences and get a citation plus a last-updated date.</p>
-        </div>
-      </div>
+            <div class="card stage-card">
+              <div class="stage-top"><h3><span class="stage-num">5</span> Generation</h3><span class="badge green" id="llm-badge">Groq</span></div>
+              <dl class="kv" id="llm-summary"></dl>
+              <p class="small">Guardrails run before the LLM; answers are limited to three sentences and get a citation plus a last-updated date.</p>
+            </div>
+          </div>
 
-      <div class="card" style="margin-top:16px">
-        <div class="stage-top">
-          <h3>Chunk explorer</h3>
-          <span class="muted" id="chunk-count"></span>
-        </div>
-        <div class="toolbar">
-          <select id="chunk-doc"></select>
-          <span class="muted">Showing up to 60 chunks from the selected document.</span>
-        </div>
-        <div id="chunk-table"></div>
-      </div>
-    </section>
+          <div class="card" style="margin-top:16px">
+            <div class="stage-top">
+              <h3>Chunk explorer</h3>
+              <span class="muted" id="chunk-count"></span>
+            </div>
+            <div class="toolbar">
+              <select id="chunk-doc"></select>
+              <span class="muted">Showing up to 60 chunks from the selected document.</span>
+            </div>
+            <div class="table-wrap"><div id="chunk-table"></div></div>
+          </div>
+        </section>
 
-    <section id="view-sources" class="view hidden">
-      <div class="card">
-        <h3>Source list</h3>
-        <p class="muted">Public pages used for this demo. The first 12 are ingested into the vector store; the rest are cited official references.</p>
-        <div id="source-table"></div>
-      </div>
-    </section>
-  </main>
+        <section id="view-sources" class="view hidden">
+          <div class="card">
+            <div class="stage-top">
+              <h3>Source list</h3>
+              <span class="badge blue">20 configured</span>
+            </div>
+            <p class="muted">Public pages used for this demo. The first 12 are ingested into the vector store; the rest are cited official references.</p>
+            <div class="table-wrap"><div id="source-table"></div></div>
+          </div>
+        </section>
+      </main>
 
-  <footer>
-    Facts-only. No investment advice. Answers are limited to the HDFC schemes covered by this demo.
-    Content is fetched from public Groww pages and refreshed when the pipeline is rebuilt.
-  </footer>
+      <footer>
+        Facts-only. No investment advice. Answers are limited to the HDFC schemes covered by this demo.
+        Content is fetched from public Groww pages and refreshed when the pipeline is rebuilt.
+      </footer>
+    </div>
+  </div>
 
   <script src="static/app.js"></script>
 </body>

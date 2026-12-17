@@ -7,7 +7,7 @@ const EXAMPLES = [
   "How do I download my capital-gains statement?",
 ];
 
-const state = { overview: null };
+const state = { overview: null, lastQuestion: null };
 
 /* --------------------------- proxy-aware URLs ---------------------------
  * In production a Cloudflare Worker serves this app at
@@ -66,13 +66,41 @@ function badge(text, tone = "green") {
   return `<span class="badge ${tone}">${esc(text)}</span>`;
 }
 
-/* ------------------------------- tabs ------------------------------- */
+/* --------------------------- theme & tabs --------------------------- */
+const VIEW_COPY = {
+  chat: ["Ask the facts desk", "Grounded answers from the loaded HDFC scheme pages."],
+  pipeline: ["Pipeline inspector", "See how sources become chunks, vectors and answers."],
+  sources: ["Source registry", "Configured public pages and their role in this demo."],
+};
+
+function applyThemeLabel(theme) {
+  const button = $("#theme-toggle");
+  if (!button) return;
+  const next = theme === "dark" ? "light" : "dark";
+  button.setAttribute("aria-label", `Switch to ${next} theme`);
+  button.setAttribute("aria-pressed", String(theme === "dark"));
+  button.title = `Switch to ${next} theme`;
+}
+
+function initTheme() {
+  applyThemeLabel(document.documentElement.getAttribute("data-theme") || "light");
+  $("#theme-toggle").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("groww-theme", next); } catch (error) { /* storage optional */ }
+    applyThemeLabel(next);
+  });
+}
+
 function initTabs() {
   $$("nav.tabs button").forEach((button) => {
     button.addEventListener("click", () => {
       $$("nav.tabs button").forEach((item) => item.classList.toggle("active", item === button));
       $$(".view").forEach((view) => view.classList.add("hidden"));
       $(`#view-${button.dataset.view}`).classList.remove("hidden");
+      const copy = VIEW_COPY[button.dataset.view] || VIEW_COPY.chat;
+      $("#view-title").textContent = copy[0];
+      $("#view-subtitle").textContent = copy[1];
     });
   });
 }
@@ -91,6 +119,11 @@ function initExamples() {
   });
 }
 
+function scrollChat() {
+  const conversation = $("#conversation");
+  conversation.scrollTop = conversation.scrollHeight;
+}
+
 function renderAnswer(payload) {
   const answer = payload.answer;
   const refused = payload.guardrail?.decision === "refuse";
@@ -98,18 +131,19 @@ function renderAnswer(payload) {
   const label = refused ? `Refused · ${payload.guardrail.category}` : `Answer · ${answer.mode}`;
   const source = answer.primary_source;
   $("#answer").innerHTML = `
-    <div class="answer">
+    <div class="answer ${refused ? "refused" : ""}">
       <span class="label">${esc(label)}</span>
       <p class="text">${esc(answer.text)}</p>
       <div class="source-line">
         ${badge(source.url.includes("hdfcfund.com") ? "Official AMC" : "Public source", "blue")}
         <strong>Source:</strong>
-        <a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title || source.url)}</a>
+        <a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title || source.url)} →</a>
       </div>
       <div class="updated">Last updated from sources: ${esc(answer.last_updated)} · ${answer.sentences} sentence(s) · mode: ${esc(answer.mode)}</div>
     </div>`;
   $("#mode-badge").textContent = refused ? "Guardrail" : answer.mode.toUpperCase();
   $("#mode-badge").className = `badge ${tone}`;
+  scrollChat();
 }
 
 function renderTrace(payload) {
@@ -193,10 +227,33 @@ function renderTrace(payload) {
     <details class="trace"><summary>5 · Generation — prompt &amp; output</summary><div class="trace-body">${generationHtml}</div></details>`;
 }
 
+function archivePreviousTurn(question) {
+  const answer = $("#answer");
+  if (state.lastQuestion && answer.innerHTML.trim()) {
+    $("#history").insertAdjacentHTML(
+      "beforeend",
+      `<div class="msg user"><div class="avatar">U</div><div class="bubble">${esc(state.lastQuestion)}</div></div>
+       <div class="msg assistant"><div class="avatar">G</div><div class="msg-body">${answer.innerHTML}</div></div>`
+    );
+    answer.innerHTML = "";
+  }
+  state.lastQuestion = question;
+  $("#chat-empty").classList.add("hidden");
+  $("#answer-row").classList.remove("is-empty");
+  $("#history").insertAdjacentHTML(
+    "beforeend",
+    `<div class="msg user"><div class="avatar">U</div><div class="bubble">${esc(question)}</div></div>`
+  );
+  answer.innerHTML = `<div class="answer"><span class="label">Working…</span><div class="typing"><i></i><i></i><i></i></div></div>`;
+  scrollChat();
+}
+
 async function ask(question) {
   const button = $("#ask-button");
+  const label = button.querySelector("span");
+  archivePreviousTurn(question);
   button.disabled = true;
-  button.textContent = "Thinking…";
+  label.textContent = "Thinking…";
   try {
     const payload = await api("/api/ask", {
       method: "POST",
@@ -205,13 +262,29 @@ async function ask(question) {
     renderAnswer(payload);
     renderTrace(payload);
   } catch (error) {
-    $("#answer").innerHTML = `<div class="answer"><span class="label">Error</span><p class="text">${esc(
+    $("#answer").innerHTML = `<div class="answer error"><span class="label">Error</span><p class="text">${esc(
       error.message
     )}</p></div>`;
+    scrollChat();
   } finally {
     button.disabled = false;
-    button.textContent = "Ask";
+    label.textContent = "Ask";
   }
+}
+
+function clearChat() {
+  $("#history").innerHTML = "";
+  $("#answer").innerHTML = "";
+  $("#answer-row").classList.add("is-empty");
+  $("#chat-empty").classList.remove("hidden");
+  $("#trace-body").innerHTML = "";
+  $("#trace-body").classList.add("hidden");
+  $("#trace-empty").classList.remove("hidden");
+  $("#mode-badge").textContent = "RAG";
+  $("#mode-badge").className = "badge blue";
+  state.lastQuestion = null;
+  $("#question").value = "";
+  $("#question").focus();
 }
 
 function initAsk() {
@@ -220,6 +293,7 @@ function initAsk() {
     const question = $("#question").value.trim();
     if (question) ask(question);
   });
+  $("#clear-chat").addEventListener("click", clearChat);
 }
 
 /* ----------------------------- pipeline ----------------------------- */
@@ -383,6 +457,7 @@ function renderSources(overview) {
 
 /* ------------------------------- boot ------------------------------- */
 async function boot() {
+  initTheme();
   initTabs();
   initExamples();
   initAsk();
